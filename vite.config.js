@@ -4,6 +4,8 @@ import mdx from '@mdx-js/rollup';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
+import remarkHeadings from './src/remark-headings.js';
+import rehypeTableLabels from './src/rehype-table-labels.js';
 
 export default defineConfig({
   plugins: [
@@ -12,8 +14,11 @@ export default defineConfig({
       ...mdx({
         // Lets MDX pages use components such as <Box> without importing them (see src/App.jsx).
         providerImportSource: '@mdx-js/react',
-        // YAML front matter becomes a `frontmatter` export: title, description, and so on.
-        remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
+        // YAML front matter becomes a `frontmatter` export (title, description, and so on), and
+        // headings get ids plus a `toc` export for the contents rail.
+        remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkHeadings],
+        // Table cells get their column name, for the stacked layout on phones.
+        rehypePlugins: [rehypeTableLabels],
       }),
     },
     react({ include: /\.(jsx|js|mdx)$/ }),
