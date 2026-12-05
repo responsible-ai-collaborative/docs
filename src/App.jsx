@@ -88,7 +88,7 @@ function Masthead({ frontmatter }) {
 const MIN_SECTIONS_FOR_CONTENTS = 4;
 
 // The rail lists a page's second-level headings in up to three groups, as on
-// bib.raicollab.org: opening material, numbered sections, then lettered appendices.
+// bib.incidentdatabase.ai: opening material, numbered sections, then lettered appendices.
 function contentsGroups(toc) {
   const sections = toc.filter(({ depth }) => depth === 2);
 

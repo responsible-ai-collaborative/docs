@@ -2,7 +2,7 @@
   "name": "raicollab-docs",
   "private": true,
   "type": "module",
-  "description": "Documentation for the AI Incident Database, published at docs.raicollab.org",
+  "description": "Documentation for the AI Incident Database, published at docs.incidentdatabase.ai",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20.19"

@@ -1,6 +1,6 @@
 # AI Incident Database Docs
 
-Documentation for the [AI Incident Database](https://incidentdatabase.ai/), published at [docs.raicollab.org](https://docs.raicollab.org/).
+Documentation for the [AI Incident Database](https://incidentdatabase.ai/), published at [docs.incidentdatabase.ai](https://docs.incidentdatabase.ai/).
 
 The site is built with [Vite](https://vite.dev/), [React](https://react.dev/), and [MDX](https://mdxjs.com/). Each page is rendered to static HTML at build time, then React takes over in the browser.
 
