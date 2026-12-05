@@ -324,15 +324,48 @@ h1 {
   font: 11px/1.6 var(--sans);
 }
 
+/* The footer shared with incidentdatabase.ai and bib.incidentdatabase.ai (src/footer.js). */
 .site-footer {
-  padding: 18px 0 40px;
+  padding: 26px 0 44px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font: 11px/1.6 var(--sans);
 }
 
-.site-footer p {
+.footer-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 28px;
+}
+
+.footer-heading {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-group ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-group li + li {
+  margin-top: 3px;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .footer-commit a {
+  color: var(--muted);
 }
 
 @media (max-width: 1090px) {
@@ -431,7 +464,8 @@ h1 {
   .contents-rail,
   .mobile-contents,
   .skip-link,
-  .back-link {
+  .back-link,
+  .site-footer {
     display: none !important;
   }
 

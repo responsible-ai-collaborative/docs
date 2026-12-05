@@ -45,6 +45,10 @@ Front matter can also fill in the masthead above the page text: `eyebrow` (the s
 - **Tables** can be Markdown or HTML. On phones each row stacks into a block, with every cell labelled by its column heading.
 - **Links:** write `[text](url)` rather than `<a href="url">url</a>`. A bare URL inside an `<a>` tag becomes a second, nested link, which browsers reject.
 
+## Footer
+
+The footer links incidentdatabase.ai, this site, and [bib.incidentdatabase.ai](https://bib.incidentdatabase.ai/), and the three sites share it. Its links are in `src/footer.js`. When you change them, make the same change in the `footer` section of `site/gatsby-site/config.js` in [responsible-ai-collaborative/aiid](https://github.com/responsible-ai-collaborative/aiid) and in the footer of `index.html` in [responsible-ai-collaborative/bibliography](https://github.com/responsible-ai-collaborative/bibliography).
+
 ## Deploying
 
 Every push to `main` builds the site and deploys it to GitHub Pages with `.github/workflows/deploy.yml`. Pull requests are built but not deployed.

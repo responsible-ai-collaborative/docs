@@ -1,6 +1,6 @@
 import { MDXProvider } from '@mdx-js/react';
 import { useEffect, useMemo, useState } from 'react';
-import { site } from './site.js';
+import { footerGroups } from './footer.js';
 import './styles.css';
 
 // Components MDX pages can use without importing them.
@@ -173,14 +173,33 @@ function ContentsRail({ groups }) {
   );
 }
 
+// The commit this build came from, set in vite.config.js; empty outside GitHub Actions.
+const commit = import.meta.env.VITE_COMMIT_SHA;
+
 function Footer() {
   return (
     <footer className="site-footer">
-      <p>
-        <a href="/">{site.name}</a> · Maintained by the{' '}
-        <a href="https://incidentdatabase.ai/about/">Responsible AI Collaborative</a> · Source on{' '}
-        <a href="https://github.com/responsible-ai-collaborative/docs">GitHub</a>
-      </p>
+      <nav className="footer-groups" aria-label="AI Incident Database sites">
+        {footerGroups.map(({ title, links }, i) => (
+          <div className="footer-group" key={title}>
+            <h2 className="footer-heading">{title}</h2>
+            <ul>
+              {links.map(([text, href]) => (
+                <li key={href}>
+                  <a href={href}>{text}</a>
+                </li>
+              ))}
+              {commit && i === footerGroups.length - 1 && (
+                <li className="footer-commit">
+                  <a href={`https://github.com/responsible-ai-collaborative/docs/commit/${commit}`}>
+                    {commit.slice(0, 7)}
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </nav>
     </footer>
   );
 }

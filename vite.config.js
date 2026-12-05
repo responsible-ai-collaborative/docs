@@ -23,6 +23,10 @@ export default defineConfig({
     },
     react({ include: /\.(jsx|js|mdx)$/ }),
   ],
+  define: {
+    // The commit shown in the footer. GitHub Actions sets GITHUB_SHA; local builds leave it out.
+    'import.meta.env.VITE_COMMIT_SHA': JSON.stringify(process.env.GITHUB_SHA ?? ''),
+  },
   build: {
     // The client entry awaits the current page's module before hydrating.
     target: 'es2022',
