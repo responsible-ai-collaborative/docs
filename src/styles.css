@@ -78,8 +78,7 @@ summary {
 
 /* Reading column */
 
-.reading,
-.site-footer {
+.reading {
   width: var(--measure);
   max-width: calc(100% - 44px);
   margin-inline: auto;
@@ -325,17 +324,31 @@ h1 {
 }
 
 /* The footer shared with incidentdatabase.ai and bib.incidentdatabase.ai (src/footer.js). */
+/* The footer spans the page, above the fixed contents rail, with its groups in one row spread
+   evenly across it. The side padding keeps the outer margins a little wider than the gaps. */
 .site-footer {
-  padding: 26px 0 44px;
+  position: relative;
+  z-index: 1;
+  padding: 26px clamp(22px, 4vw, 64px) 44px;
   border-top: 1px solid var(--rule);
+  background: #fff;
   color: var(--muted);
   font: 11px/1.6 var(--sans);
 }
 
 .footer-groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 28px;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-evenly;
+  gap: 22px 32px;
+}
+
+/* Each group spans a heading row and a links row, so the links line up when a heading wraps. */
+.footer-group {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
 .footer-heading {
@@ -392,9 +405,19 @@ h1 {
   }
 }
 
-@media (max-width: 540px) {
-  .reading,
+@media (max-width: 720px) {
   .site-footer {
+    padding-inline: 16px;
+  }
+
+  .footer-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: normal;
+  }
+}
+
+@media (max-width: 540px) {
+  .reading {
     max-width: calc(100% - 32px);
   }
 
