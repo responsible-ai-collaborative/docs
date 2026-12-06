@@ -263,11 +263,33 @@ h1 {
   margin: 0 7px;
 }
 
-/* A long page title is cut short rather than wrapping, so the bar keeps one height. */
+/* A long page title is cut short rather than wrapping, so the bar keeps one height. The
+   GitHub mark after it stays whole. */
 .crumbs-bar .crumbs li:last-child {
+  display: flex;
+  align-items: center;
   min-width: 0;
+}
+
+.crumbs-bar .crumbs li:last-child > span {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.crumbs-bar .crumbs .crumbs-source {
+  display: inline-flex;
+  flex: none;
+  margin-left: 7px;
+  color: inherit;
+}
+
+.crumbs-bar .crumbs .crumbs-source:hover,
+.crumbs-bar .crumbs .crumbs-source:focus-visible {
+  color: var(--ink);
+}
+
+.crumbs-source svg {
+  fill: currentColor;
 }
 
 .crumbs-bar .crumbs a {

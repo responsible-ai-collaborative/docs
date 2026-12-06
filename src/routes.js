@@ -18,3 +18,9 @@ export function normalizeRoute(pathname) {
 
   return route.endsWith('/') ? route : `${route}/`;
 }
+
+// The page's MDX file on GitHub, where readers can read the source and propose changes. Keys
+// from import.meta.glob in src/ are relative to it: "./content/faq/index.mdx".
+export function sourceFromFile(file) {
+  return `https://github.com/responsible-ai-collaborative/docs/blob/main/${file.replace(/^\.\//, 'src/')}`;
+}
