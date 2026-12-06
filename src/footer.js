@@ -30,7 +30,7 @@ export const footerGroups = [
     ],
   },
   {
-    title: '2026 - AI Incident Database',
+    title: 'AI Incident Database',
     links: [
       ['Submission Queue', 'https://incidentdatabase.ai/apps/submitted/'],
       ['Flagged Incidents', 'https://incidentdatabase.ai/summaries/flagged/'],
