@@ -17,6 +17,7 @@ export const footerGroups = [
     links: [
       ['About', 'https://incidentdatabase.ai/about/'],
       ['Related Databases', 'https://bib.incidentdatabase.ai/#tracker-directory'],
+      ['Leaderboard', 'https://incidentdatabase.ai/summaries/leaderboard/'],
       ['Contact and Follow', 'https://incidentdatabase.ai/contact/'],
     ],
   },
