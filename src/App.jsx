@@ -1,5 +1,5 @@
 import { MDXProvider } from '@mdx-js/react';
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { footerGroups } from './footer.js';
 import './styles.css';
 
@@ -14,7 +14,11 @@ const components = {
       {children}
     </aside>
   ),
+  Breadcrumbs,
 };
+
+// The page being shown, for components rendered from inside its MDX.
+const PageContext = createContext(null);
 
 export default function App({ page }) {
   // Hooks run before the not-found return so every render calls them in the same order.
@@ -25,7 +29,7 @@ export default function App({ page }) {
   const { Content, frontmatter } = page;
 
   return (
-    <>
+    <PageContext.Provider value={page}>
       <a className="skip-link" href="#content">
         Skip to content
       </a>
@@ -38,6 +42,7 @@ export default function App({ page }) {
             <ContentsNav groups={groups} />
           </details>
         )}
+        {frontmatter.breadcrumbs !== 'inline' && <Breadcrumbs />}
         <div className="prose" id="content">
           <MDXProvider components={components}>
             <Content />
@@ -50,7 +55,32 @@ export default function App({ page }) {
         )}
       </main>
       <Footer />
-    </>
+    </PageContext.Provider>
+  );
+}
+
+// The breadcrumbs, in a bar that stays at the top of the window like the one holding
+// bib.incidentdatabase.ai's search box. It follows the masthead unless the page sets
+// `breadcrumbs: inline` in its frontmatter and places <Breadcrumbs /> itself.
+function Breadcrumbs() {
+  const { route, frontmatter } = useContext(PageContext);
+
+  const crumbs = [
+    ['incidentdatabase.ai', 'https://incidentdatabase.ai/'],
+    ['docs', '/'],
+    ...(route === '/' ? [] : [[frontmatter.title, route]]),
+  ];
+
+  return (
+    <nav className="crumbs-bar" aria-label="Breadcrumb">
+      <ol className="crumbs">
+        {crumbs.map(([text, href], i) => (
+          <li key={href}>
+            {i === crumbs.length - 1 ? <span aria-current="page">{text}</span> : <a href={href}>{text}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 

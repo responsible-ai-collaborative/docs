@@ -6,6 +6,11 @@ const modules = import.meta.glob('./content/**/*.mdx', { eager: true });
 export const pages = Object.fromEntries(
   Object.entries(modules).map(([file, module]) => [
     routeFromFile(file),
-    { Content: module.default, frontmatter: module.frontmatter ?? {}, toc: module.toc ?? [] },
+    {
+      route: routeFromFile(file),
+      Content: module.default,
+      frontmatter: module.frontmatter ?? {},
+      toc: module.toc ?? [],
+    },
   ])
 );

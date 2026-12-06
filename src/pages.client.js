@@ -15,5 +15,10 @@ export async function loadPage(pathname) {
 
   const module = await load();
 
-  return { Content: module.default, frontmatter: module.frontmatter ?? {}, toc: module.toc ?? [] };
+  return {
+    route: normalizeRoute(pathname),
+    Content: module.default,
+    frontmatter: module.frontmatter ?? {},
+    toc: module.toc ?? [],
+  };
 }

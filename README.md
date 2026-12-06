@@ -42,6 +42,7 @@ Front matter can also fill in the masthead above the page text: `eyebrow` (the s
 - **Contents.** Pages with four or more `##` headings get a contents rail beside the text on wide screens, and a collapsible contents list on narrow ones. The rail splits into groups where numbered headings (`## 1 …`) and lettered appendices (`## A …`) begin.
 - **`<Box>`** sets a passage apart on a shaded background.
 - **`<Callout label="…">`** sets out a labelled rule, test, or template.
+- **Breadcrumbs** (incidentdatabase.ai › docs › page title) sit in a bar that stays at the top of the window, like the search box on bib.incidentdatabase.ai. The bar follows the masthead. To put it lower, such as after a page's introduction, add `breadcrumbs: inline` to the front matter and `<Breadcrumbs />` where it should go, as the editor's guide does beneath its "Quick access" line.
 - **Tables** can be Markdown or HTML. On phones each row stacks into a block, with every cell labelled by its column heading.
 - **Links:** write `[text](url)` rather than `<a href="url">url</a>`. A bare URL inside an `<a>` tag becomes a second, nested link, which browsers reject.
 

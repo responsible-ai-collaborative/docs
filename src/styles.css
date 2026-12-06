@@ -18,7 +18,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  /* Clears the breadcrumbs bar, which stays at the top of the window. */
+  scroll-padding-top: 64px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -228,6 +229,61 @@ h1 {
 
 .prose li + li {
   margin-top: 5px;
+}
+
+/* Breadcrumbs, in a bar that stays at the top of the window like bib.incidentdatabase.ai's search
+   box. The selectors outrank the .prose list rules, since a page can place the bar in its text. */
+.crumbs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 26px 0 36px;
+  padding: 9px 0;
+  border-block: 1px solid var(--rule);
+  background: #fff;
+}
+
+.crumbs-bar .crumbs {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 11px/1.5 var(--sans);
+  white-space: nowrap;
+}
+
+.crumbs-bar .crumbs li {
+  margin: 0;
+}
+
+.crumbs-bar .crumbs li + li::before {
+  content: '›';
+  content: '›' / '';
+  margin: 0 7px;
+}
+
+/* A long page title is cut short rather than wrapping, so the bar keeps one height. */
+.crumbs-bar .crumbs li:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crumbs-bar .crumbs a {
+  text-decoration: none;
+}
+
+.crumbs-bar .crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* The bar's lower rule stands in for the rule above the section that follows it. */
+.prose > .crumbs-bar + h2,
+.crumbs-bar + .prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* The italic line that introduces each section. */
@@ -488,6 +544,7 @@ h1 {
   .mobile-contents,
   .skip-link,
   .back-link,
+  .crumbs-bar,
   .site-footer {
     display: none !important;
   }
