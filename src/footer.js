@@ -6,6 +6,7 @@ export const footerGroups = [
   {
     title: 'Research and Definitions',
     links: [
+      ['AI Incident Review', 'https://incidentdatabase.ai/journal/'],
       ['Editor’s Guide', '/editors-guide/'],
       ['Database Roadmap', '/roadmap/'],
       ['Related Work', 'https://bib.incidentdatabase.ai/'],
