@@ -6,17 +6,9 @@ eyebrow: Roadmap
 
 ## In Development
 
-**Incident Report Translation:** The incident database is currently collected from and presented to the English reading world, but intelligent systems are deployed across languages, cultures, and locations. This project is working towards support of all machine-translatable languages so that incident reports can be sourced from any language and presented back to languages supporting 7+ billion potential users.
-
 **Best Practice Resources:** One motivation behind the AI Incident Database is to make incidents shareable with product and engineering teams so they will work to prevent or mitigate the incident before deployment. Currently, the database only presents the problems (i.e., incidents), but we are working towards selectively displaying resources that are most likely to prevent and mitigate the problem.
 
-**Post-Mortem Reporting:** Hosted services have a practice of publishing "post-mortems" after service outages where the company explains what happened, who was affected, for how long, and what the company will be doing to prevent or mitigate such outages in the future. This is a practice the AI Incident Database is looking to support explicitly by giving special placement on the incident citation pages to the AI incident post-mortems.
-
-**Incident Monitoring:** As more intelligent systems are deployed within the real world, it will become increasingly difficult to monitor, collect, and categorize incidents. A scraper that monitors content sources for AI incidents and facilitates the easy ingestion thereof would ensure the AIID continues to be relevant for the most recently developed intelligent systems. A student team is currently working to develop the core API for this project.
-
 ## Potential Future Projects
-
-**Technical Failure Taxonomy:** the AIID lacks a rigorous technical taxonomy linking experienced harms to their technical elements. We would like to close this gap with a team of machine learning engineers by applying their knowledge of how systems are built to classify incidents.
 
 **Incident Data Collection:** Many incident types produce incident data that is analyzed by companies and used to avoid its recurrence internally. A research associate could be tasked with promoting the voluntary disclosure of incident data, which could then be associated with incident records. In the future, this type of disclosure is likely to be mandatory in some jurisdictions and the AIID should be there to support it.
 
@@ -27,8 +19,34 @@ eyebrow: Roadmap
 **Initial Incident Collection:** The initial dataset was collected in 2019 by combining incident listings from
 [Roman Yampolskiy](http://cecs.louisville.edu/ry/),
 [Catherine Olsson](https://www.linkedin.com/in/catherineolsson/),
-and [Sam Yoon](https://www.linkedin.com/in/samyoonnz/). These incidents are associated with more than 1k total incident reports.
+and [Sam Yoon](https://www.linkedin.com/in/samyoonnz/). These incidents are associated with more than 1k total incident reports. The FAQ describes the [initial collection methodology](/faq/#initialcollectionmethodology).
 
 **Incident Discovery Application:** Subsequent to initial dataset collection, [Sean McGregor](https://seanbmcgregor.com/) developed a [Discover](https://incidentdatabase.ai/apps/discover/) application that supported the indexing and cleaning of the more than 1k reports assembled in the initial incident report collection.
 
-**Taxonomies:** Intelligent systems are in development for every market segment and function of government. Developing the [research quality](https://incidentdatabase.ai/research/snapshots/) of the data product requires systems for regularizing and classifying incidents according to incident types, scale, technologies involved, and impacted parties. These and other classifications are a point of contention in multi-stakeholder systems. To advance the research utility of the database while not requiring full consensus on every classification, it is possible to apply taxonomies independently of a central taxonomic authority. Each "[taxonomic scope](https://incidentdatabase.ai/taxonomies/)" is managed by an editor that develops the taxonomy, and is responsible for applying the taxonomy across incidents. [Contact us](https://incidentdatabase.ai/contact/) for more information.
+**Taxonomies:** Intelligent systems are in development for every market segment and function of government. Developing the [research quality](https://incidentdatabase.ai/research/snapshots/) of the data product requires systems for regularizing and classifying incidents according to incident types, scale, technologies involved, and impacted parties. These and other classifications are a point of contention in multi-stakeholder systems. To advance the research utility of the database while not requiring full consensus on every classification, it is possible to apply taxonomies independently of a central taxonomic authority. Each "[taxonomic scope](https://incidentdatabase.ai/taxonomies/)" is managed by an editor that develops the taxonomy, and is responsible for applying the taxonomy across incidents. The database currently hosts the [CSET](https://incidentdatabase.ai/taxonomies/csetv1/) taxonomy of the Center for Security and Emerging Technology, the [GMF](https://incidentdatabase.ai/taxonomies/gmf/) taxonomy, and the [MIT](https://incidentdatabase.ai/taxonomies/mit/) taxonomy of the MIT AI Risk Repository, whose automatically generated classifications cover nearly every incident. [Contact us](https://incidentdatabase.ai/contact/) for more information.
+
+**Technical Failure Taxonomy:** Linking experienced harms to the technical elements of the systems involved requires knowing how those systems are built. The [Goals, Methods, and Failures (GMF)](https://incidentdatabase.ai/taxonomies/gmf/) taxonomy classifies the goals of the AI system in an incident, the technologies it used, and the technical failures that contributed to the incident.
+
+**Automated Incident Classification:** Simon Mylius developed an LLM-based tool that classified the full dataset by the MIT AI Risk Repository taxonomies, with a confidence rating for each classification.
+
+**Incident Report Translation:** Intelligent systems are deployed across languages, cultures, and locations, so incident reports can be submitted in any of 110 machine-translatable languages. The database is presented in English, Spanish, French, and Japanese, and every incident report is machine translated into each of them.
+
+**Incident Monitoring:** As more intelligent systems are deployed within the real world, it becomes increasingly difficult to find, collect, and categorize incidents. The [News Digest](https://incidentdatabase.ai/apps/newsdigest/) monitors news sources for stories matching AI-related keywords, and an NLP system matches each story to the most similar reports in the database and lists the entities it mentions, so editors can find new incidents and new reports of known incidents.
+
+**Incident Responses:** Hosted services have a practice of publishing "post-mortems" after outages, explaining what happened, who was affected, and what will be done to prevent or mitigate such outages in the future. The AI Incident Database records the actions taken in response to an AI incident, whether by the developers and deployers of the AI system or by the parties allegedly harmed. Reports of these actions are tagged as responses, and anyone can [submit one](https://incidentdatabase.ai/apps/submit/?tags=response). An incident with a response carries a "Responded" badge on its page.
+
+**Semantic Similarity:** An Oregon State University capstone team (Nicholas Broce, Nicholas Olson, and Jason Scott-Hakanson) built an open-source neural network service that returns the incidents most similar to any text. Editors use it to spot submissions that are already in the database, and the submission form shows the semantically related incidents for each new report.
+
+**Spatial Visualization:** The [spatial view](https://incidentdatabase.ai/summaries/spatial/) places each incident near the incidents most similar to it, according to the similarity model, and colors them by classification, so clusters of related harms stand out.
+
+**Incident Summaries and Entities:** Every incident has a title, a description, and its alleged deployers, developers, and harmed parties. [Entity pages](https://incidentdatabase.ai/entities/) group incidents by the organizations and people involved in them.
+
+**Issues and Variants:** Alongside incidents, the database indexes issues (alleged harms by an AI system that have yet to occur or be detected) and variants (incidents that share the causes, harms, and AI system of a known incident and are recorded under it).
+
+**Subscriptions and the AI Incident Briefing:** Account holders can subscribe to an incident, an entity, or all new incidents, and receive the AI Incident Briefing newsletter.
+
+**Incident Roundups:** Regular [roundups](https://incidentdatabase.ai/blog/) on the blog summarize the incidents added to the database in the preceding months and the patterns among them.
+
+**AI Incident Research Track:** The Collab helped organize AI incident paper tracks at the Innovative Applications of Artificial Intelligence (IAAI) conference in 2024 and 2025, with best paper awards sponsored by the Center for Advancing Safety of Machine Intelligence and the Digital Safety Research Institute.
+
+**Inside the Incident:** A video series that takes one incident at a time, dissects what went wrong, and draws out the governance and legal lessons for the people who deploy these systems.
