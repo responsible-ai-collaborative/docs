@@ -1,10 +1,47 @@
 import { MDXProvider } from '@mdx-js/react';
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { Children, createContext, isValidElement, useContext, useEffect, useMemo, useState } from 'react';
 import { footerGroups } from './footer.js';
 import './styles.css';
 
+// Whether any element inside `children` is a link.
+const containsLink = (children) =>
+  Children.toArray(children).some(
+    (child) =>
+      isValidElement(child) && (child.props.href !== undefined || containsLink(child.props.children))
+  );
+
+// Section headings link to themselves, so clicking one puts the section's address in the
+// location bar, ready to copy and share. A heading that already holds a link, such as the
+// home page's links to each page, gets a separate "#" link instead, since links can't nest.
+const linkedHeading = (Tag) =>
+  function LinkedHeading({ id, children, ...props }) {
+    if (!id) return <Tag {...props}>{children}</Tag>;
+
+    return (
+      <Tag id={id} {...props}>
+        {containsLink(children) ? (
+          <>
+            {children}
+            <a className="heading-mark" href={`#${id}`} aria-label="Link to this section">
+              #
+            </a>
+          </>
+        ) : (
+          <a className="heading-link" href={`#${id}`}>
+            {children}
+          </a>
+        )}
+      </Tag>
+    );
+  };
+
 // Components MDX pages can use without importing them.
 const components = {
+  h2: linkedHeading('h2'),
+  h3: linkedHeading('h3'),
+  h4: linkedHeading('h4'),
+  h5: linkedHeading('h5'),
+  h6: linkedHeading('h6'),
   // A highlighted passage, such as the guide's governing principle.
   Box: ({ children }) => <aside className="box">{children}</aside>,
   // A labelled rule, test, or template set apart from the running text.
@@ -135,15 +172,11 @@ function Masthead({ frontmatter }) {
   );
 }
 
-// Pages with fewer sections than this read fine without a contents list.
-const MIN_SECTIONS_FOR_CONTENTS = 4;
-
 // The rail lists a page's second-level headings in up to three groups, as on
 // bib.incidentdatabase.ai: opening material, numbered sections, then lettered appendices.
+// Every page with at least one such heading gets it.
 function contentsGroups(toc) {
   const sections = toc.filter(({ depth }) => depth === 2);
-
-  if (sections.length < MIN_SECTIONS_FOR_CONTENTS) return [];
 
   const kind = (text) => (/^\d/.test(text) ? 'numbered' : /^[A-Z] /.test(text) ? 'lettered' : null);
 
