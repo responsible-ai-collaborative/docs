@@ -8,7 +8,7 @@ const siteDir = path.resolve('dist/site');
 
 const template = await fs.readFile(path.join(siteDir, 'index.html'), 'utf8');
 
-const { render, routes } = await import(
+const { render, routes, site } = await import(
   pathToFileURL(path.resolve('dist/server/entry-server.js')).href
 );
 
@@ -29,3 +29,15 @@ for (const route of routes) {
 
 // GitHub Pages serves 404.html for any address that has no file.
 await write(path.join(siteDir, '404.html'), null, render(null));
+
+// Every page, for search engines. robots.txt (in public/) points to it.
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map((route) => `  <url><loc>${site.url}${route}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n');
+
+await fs.writeFile(path.join(siteDir, 'sitemap.xml'), sitemap);
+console.log(`wrote sitemap.xml (${routes.length} pages)`);
